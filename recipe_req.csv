@@ -1,0 +1,11 @@
+Recipe Name,Base Source Requirements,Negative Constraints (Exclude/Do Not)
+UpgradeToJava11,Java: 8; Maven: 3.5.0+; Gradle: 5.0+,Do NOT have Java 11+ already set in pom.xml; Do NOT use if classpath has incompatible legacy 'endorsed' dirs.
+UpgradeToJava17,Java: 11; Maven: 3.6.3+; Gradle: 7.3+,Do NOT have '--illegal-access=permit' flags (deprecated/removed); Do NOT use with Gradle < 7.0.
+UpgradeToJava21,Java: 17; Maven: 3.9.x; Gradle: 8.5+,Do NOT use with Lombok < 1.18.30; Do NOT expect ZGC to work without explicit config updates.
+UpgradeSpringBoot_2_7,"SpringBoot: 2.6.x; Java: 8, 11, or 17",Do NOT attempt from SB 1.x; Do NOT skip 2.6.x if coming from older 2.x versions.
+UpgradeSpringBoot_3_0,SpringBoot: 2.7.x; Java: 17+; JakartaEE: 9+,Do NOT use Java < 17; Do NOT use if Spring Boot 4.x is desired (this is atomic to 3.0 only).
+UpgradeSpringBoot_3_3,SpringBoot: 3.2.x; Java: 17 or 21,"Do NOT skip 3.0, 3.1, or 3.2; Do NOT use with Spring Security 5 configurations."
+SpringBootProperties_3_x,SpringBoot: 2.7 or 3.x,Do NOT use if properties are dynamically generated at runtime; Do NOT use with non-standard config loaders.
+MigrateToJakartaEE8,JavaEE: 7/8; Java: 8+,Do NOT rename 'javax' to 'jakarta' (this recipe keeps the namespace but aligns binaries).
+MigrateToJakartaEE10,JakartaEE: 8/9; Java: 17+,Do NOT use with Tomcat < 10 or Jetty < 11; Do NOT use if app depends on 'javax.servlet' legacy code.
+JUnit4to5Migration,JUnit: 4.12+; Java: 8+,Do NOT remove junit-vintage-engine if running legacy and modern tests simultaneously.
